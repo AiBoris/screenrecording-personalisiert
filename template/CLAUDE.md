@@ -9,5 +9,5 @@ Drei Regeln gelten immer:
    Credits. Erst die kostenlose Liste zeigen (`voice.py <lead>`, `avatar_clip.py <lead>`), Umfang und Kosten
    nennen, auf das Ja zu genau diesem Lauf warten. Die Skripte selbst rufen keinen der Dienste auf.
 2. **Skript zuerst zeigen.** Vor jeder Generierung `.venv/bin/python pipeline/lead.py <lead>` zeigen und freigeben lassen.
-3. **Die Aufnahme in `demo/` wird nur gelesen**, nie geschnitten, umbenannt oder überschrieben.
+3. **Die Aufnahme in `aufnahme/` wird nur gelesen**, nie geschnitten, umbenannt oder überschrieben.
    API-Schlüssel braucht das Projekt nicht.

@@ -1,6 +1,6 @@
 ---
 name: screenrecording-personalisiert
-description: "Personalised screen-recording video per recipient: ONE screen recording of a product is the template and is reused for every recipient. Claude writes a voice-over script for that recipient, ElevenLabs speaks it with the cloned voice stored in the project, HeyGen renders a full-screen avatar intro and outro (avatar look ID stored in the project), and ffmpeg joins intro + recording with voice + outro into out/<lead>/final.mp4. No avatar bubble over the recording. Use it when someone says: 'screenrecording-personalisiert', 'personalisiertes Screenrecording', 'Screenrecording für <Empfänger>', 'Demo-Video für <Empfänger> personalisieren', 'personalisiertes Demo-Video', 'Loom für <Empfänger>', 'Video mit Avatar-Intro und Bildschirmaufnahme', 'personalised screen recording', 'personalised demo video'."
+description: "Personalised screen-recording video per recipient: ONE screen recording is the template and is reused for every recipient. Claude writes a voice-over script for that recipient, ElevenLabs speaks it with the cloned voice stored in the project, HeyGen renders a full-screen avatar intro and outro (avatar look ID stored in the project), and ffmpeg joins intro + recording with voice + outro into out/<lead>/final.mp4. No avatar bubble over the recording. Use it when someone says: 'screenrecording-personalisiert', 'personalisiertes Screenrecording', 'Screenrecording für <Empfänger>', 'Demo-Video für <Empfänger> personalisieren', 'personalisiertes Demo-Video', 'Loom für <Empfänger>', 'Video mit Avatar-Intro und Bildschirmaufnahme', 'personalised screen recording', 'personalised demo video'."
 ---
 
 # screenrecording-personalisiert
@@ -23,8 +23,8 @@ without an avatar circle, so HeyGen renders only two short clips per recipient.
    second time to retry it; that charges again.
 2. **Step by step.** Every step is shown and approved before the next one: moments → script → voice →
    cut preview → avatar clips → final video. Never produce everything in one go.
-3. **The recording in `demo/` is read-only.** No trimming, re-encoding, renaming or overwriting. Only
-   `demo/moments.md` is written there.
+3. **The recording in `aufnahme/` is read-only.** No trimming, re-encoding, renaming or overwriting. Only
+   `aufnahme/moments.md` is written there.
 4. **No API keys.** Voice and avatar run through the user's ElevenLabs and HeyGen connectors. The
    project has no `.env`; never ask the user for keys.
 5. **Texts for recipients** follow the text rules below. Check every sentence before showing it.
@@ -57,9 +57,9 @@ rate) and say that the exact deduction shows in HeyGen under Usage & History.
   config.json            your_name, anrede (Sie/du), avatar.id, avatar.name, avatar.engine,
                          voice.id, voice.model, voice.language, output size,
                          script.words_per_second
-  demo/<aufnahme>.mp4    the one screen recording (read-only)
-  demo/moments.md        the moments every script is written against
-  demo/aufnahmeplan.md   how to record, how the video is built
+  aufnahme/<datei>.mp4    the one screen recording (read-only)
+  aufnahme/moments.md        the moments every script is written against
+  aufnahme/aufnahmeplan.md   how to record, how the video is built
   leads/<lead>.md        one file per recipient (template: vorlagen/lead-beispiel.md)
   out/<lead>/            script.json, audio/, edit.json, preview/, voice/, avatar/, final.mp4
   pipeline/              the scripts (local and free: no script calls ElevenLabs or HeyGen)
@@ -71,7 +71,7 @@ rate) and say that the exact deduction shows in HeyGen under Usage & History.
 `voice.id`; they are filled in per project during `setup`. In this skill the voice comes from
 ElevenLabs also for the avatar intro and outro.
 
-Argument: `neu <projekt>`, `setup`, `demo`, or a lead name. If several projects exist and the
+Argument: `neu <projekt>`, `setup`, `aufnahme`, or a lead name. If several projects exist and the
 message does not say which one, ask once. With no argument, run the setup check of the project and
 say what the next step is.
 
@@ -92,13 +92,13 @@ say what the next step is.
      avatar fills the frame. `avatar.background` (hex colour) is optional; without it the look's own
      background is used.
    - **Voice**: the ElevenLabs voice ID in `voice.id`. Offer to list the voices (free).
-   - **Recording**: one screen recording in `demo/`, see `demo/aufnahmeplan.md`.
-   - **Moments**: run `demo`.
+   - **Recording**: one screen recording in `aufnahme/`, see `aufnahme/aufnahmeplan.md`.
+   - **Moments**: run `aufnahme`.
    - **Leads**: add `leads/<name>.md` from `vorlagen/lead-beispiel.md`.
 
-## demo (free, once per recording)
+## aufnahme (free, once per recording)
 
-1. `PY pipeline/frames.py` writes contact sheets to `out/_demo/` (one frame every 2 s, `--every 1`
+1. `PY pipeline/frames.py` writes contact sheets to `out/_aufnahme/` (one frame every 2 s, `--every 1`
    for a recording under a minute). Read every sheet.
 2. Split the recording into moments, as many as it needs, each one feature or step. Moments need
    not cover everything or stay in order, and must not overlap.
@@ -106,14 +106,14 @@ say what the next step is.
    time and error states.
 4. Put every start and end on a still frame between clicks; check with
    `PY pipeline/frames.py --around <seconds>`.
-5. Write `demo/moments.md`: the table the code reads (`| # | Moment | Start | End |`, times as
+5. Write `aufnahme/moments.md`: the table the code reads (`| # | Moment | Start | End |`, times as
    `m:ss.s`), then per moment what is on screen, the screen events with their times
    (`2:07.0 Klick auf Dienstag`), and what was left out and why.
 6. Show the table with one line per moment and wait for the approval. Then run the check again.
 
 ## <lead>
 
-1. **Read** `leads/<lead>.*`, `demo/moments.md`, `demo/aufnahmeplan.md`, `config.json`. Say in one or
+1. **Read** `leads/<lead>.*`, `aufnahme/moments.md`, `aufnahme/aufnahmeplan.md`, `config.json`. Say in one or
    two lines who it is and what the video is personalised on. Use only facts from the lead file.
 2. **Write the script** to `out/<lead>/script.json` and follow the text rules below:
 
@@ -126,7 +126,7 @@ say what the next step is.
    ]}
    ```
 
-   It starts with `intro` and ends with `close`; numbers are rows of `demo/moments.md`, each at most
+   It starts with `intro` and ends with `close`; numbers are rows of `aufnahme/moments.md`, each at most
    once. Intro and outro each under 65 s (HeyGen's limit per clip). Stay under
    each moment's word budget.
 3. **Show it**: `PY pipeline/lead.py <lead>`. Fix what is flagged, show the full text, wait for the
@@ -149,7 +149,7 @@ say what the next step is.
      and ask before generating that section again.
 6. **Cut the recording to the voice (free)**: write `out/<lead>/edit.json` so that each moment's
    pieces of the recording last as long as that section's voice. Use the word timings in
-   `out/<lead>/audio/<section>.json` and the screen events in `demo/moments.md`: a click lands on the
+   `out/<lead>/audio/<section>.json` and the screen events in `aufnahme/moments.md`: a click lands on the
    word that names it. Never speed the recording up; cut pauses and slow typing, or hold a frame.
 
    ```json
@@ -206,7 +206,7 @@ the project's `CLAUDE.md` for the next recipients.
 ## Troubleshooting
 
 - `no lead file leads/<name>.* found`: the lead name is the file name without extension.
-- `demo/moments.md not found` / `no demo recording found`: record first, then run `demo`.
+- `aufnahme/moments.md not found` / `No screen recording found`: record first, then run `aufnahme`.
 - `... missing - run voice.py first`: a new or changed section has no audio yet.
 - `the downloaded file is empty` / `that is not a video`: the connector's download URL expired; fetch a
   fresh one (free) and file it again.

@@ -109,26 +109,26 @@ def fmt_time(sec):
 
 # ---------------------------------------------------------------- recording
 
-def _videos_in_demo():
-    demo = ROOT / "demo"
-    if not demo.is_dir():
+def _videos_in_aufnahme():
+    aufnahme = ROOT / "aufnahme"
+    if not aufnahme.is_dir():
         return []
-    return sorted(p for p in demo.iterdir()
+    return sorted(p for p in aufnahme.iterdir()
                   if p.is_file() and not p.name.startswith(".")
                   and p.suffix.lower() in VIDEO_SUFFIXES)
 
 
 def find_recording():
-    """Configured recording if it exists, else the only video in demo/, else None."""
-    demo_cfg = _section(config(), "demo")
-    configured = demo_cfg.get("recording")
+    """Configured recording if it exists, else the only video in aufnahme/, else None."""
+    aufnahme_cfg = _section(config(), "aufnahme")
+    configured = aufnahme_cfg.get("recording")
     if _is_set(configured):
         candidate = Path(str(configured)).expanduser()
         if not candidate.is_absolute():
             candidate = ROOT / candidate
         if candidate.is_file():
             return candidate
-    found = _videos_in_demo()
+    found = _videos_in_aufnahme()
     if len(found) == 1:
         return found[0]
     return None
@@ -138,21 +138,21 @@ def recording_path():
     rec = find_recording()
     if rec is not None:
         return rec
-    found = _videos_in_demo()
+    found = _videos_in_aufnahme()
     if len(found) > 1:
-        _fail("Several videos in demo/ (%s). Name the one to use in config.json "
-              "under demo.recording." % ", ".join(p.name for p in found))
+        _fail("Several videos in aufnahme/ (%s). Name the one to use in config.json "
+              "under aufnahme.recording." % ", ".join(p.name for p in found))
     _fail("No screen recording found. Put the recording (.mp4/.mov/.m4v/.webm/.mkv) "
-          "into demo/ or set demo.recording in config.json.")
+          "into aufnahme/ or set aufnahme.recording in config.json.")
 
 
 # ---------------------------------------------------------------- moments
 
 def _moments_file():
-    demo_cfg = _section(config(), "demo")
-    rel = demo_cfg.get("moments")
+    aufnahme_cfg = _section(config(), "aufnahme")
+    rel = aufnahme_cfg.get("moments")
     if not _is_set(rel):
-        rel = "demo/moments.md"
+        rel = "aufnahme/moments.md"
     p = Path(str(rel)).expanduser()
     return p if p.is_absolute() else ROOT / p
 

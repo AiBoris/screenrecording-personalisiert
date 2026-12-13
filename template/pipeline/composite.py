@@ -178,7 +178,7 @@ def main(argv):
     for sec in sections:
         if sec["kind"] == "moment" and sec["moment"]["end"] > rec_len + 0.05:
             _fail("Moment %s ends at %.2fs but the recording is only %.2fs long. "
-                  "Fix demo/moments.md." % (lead.label(sec), sec["moment"]["end"], rec_len))
+                  "Fix aufnahme/moments.md." % (lead.label(sec), sec["moment"]["end"], rec_len))
 
     if stub:
         make_stub_inputs(sections, p, w, h, fps)

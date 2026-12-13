@@ -5,7 +5,7 @@ Usage:
     python pipeline/frames.py --every 5       # one frame every 5 s
     python pipeline/frames.py --around 42.5   # frames every 0.25 s from 2 s before to 2 s after
 
-Output goes to out/_demo/: sheet-01.jpg, sheet-02.jpg, ... or around-<sec>.jpg.
+Output goes to out/_aufnahme/: sheet-01.jpg, sheet-02.jpg, ... or around-<sec>.jpg.
 Every frame is labelled with its time, so cut points can be placed on a calm frame.
 The recording itself is only read.
 """
@@ -27,7 +27,7 @@ COLS, ROWS = 5, 4
 CELL_W = 384
 LABEL_H = 28
 PAD = 6
-SHEET_DIR = lead.OUT / "_demo"
+SHEET_DIR = lead.OUT / "_aufnahme"
 
 
 def _font(size):

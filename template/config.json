@@ -11,9 +11,9 @@
     "model": "eleven_v4",
     "language": "de"
   },
-  "demo": {
+  "aufnahme": {
     "recording": "",
-    "moments": "demo/moments.md"
+    "moments": "aufnahme/moments.md"
   },
   "output": {
     "width": 1920,

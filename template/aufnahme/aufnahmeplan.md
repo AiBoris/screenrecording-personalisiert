@@ -10,9 +10,9 @@ Wie die Aufnahme aussieht, entscheidet jeder selbst. Hilfreich ist:
 - Zwischen den Abschnitten kurze Pausen, dort sitzen später die Schnitte.
 - Nichts Privates im Bild (Anmeldeseiten, Schlüssel, echte Kundendaten).
 - Keine Kamerablase in der Aufnahme, der Avatar kommt in Intro und Outro.
-- Als `.mp4` oder `.mov` in `demo/` ablegen, nur eine Aufnahme.
+- Als `.mp4` oder `.mov` in `aufnahme/` ablegen, nur eine Aufnahme.
 
-Danach `/screenrecording-personalisiert demo`: Die Aufnahme wird gesichtet und `demo/moments.md`
+Danach `/screenrecording-personalisiert aufnahme`: Die Aufnahme wird gesichtet und `aufnahme/moments.md`
 geschrieben, die Abschnitte, auf die jedes Skript passt.
 
 ## Aufbau des Videos

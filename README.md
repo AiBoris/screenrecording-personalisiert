@@ -55,7 +55,7 @@ Danach steht der Skill in Claude Code als `/screenrecording-personalisiert` bere
 |---|---|
 | `/screenrecording-personalisiert neu <projekt>` | legt ein Projekt an (ein Projekt je Bildschirmaufnahme) |
 | `/screenrecording-personalisiert setup` | prüft, was noch fehlt: Name, Voice-ID, Avatar-ID, Aufnahme |
-| `/screenrecording-personalisiert demo` | teilt die Aufnahme in Abschnitte ein |
+| `/screenrecording-personalisiert aufnahme` | teilt die Aufnahme in Abschnitte ein |
 | `/screenrecording-personalisiert <empfänger>` | erstellt das Video für einen Empfänger aus `leads/<empfänger>.md` |
 
 Das fertige Video liegt in `out/<empfänger>/final.mp4`. Das Verschicken gehört nicht zum Skill.
