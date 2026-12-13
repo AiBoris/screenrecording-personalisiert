@@ -24,7 +24,7 @@ without an avatar circle, so HeyGen renders only two short clips per recipient.
 2. **Step by step.** Every step is shown and approved before the next one: moments → script → voice →
    cut preview → avatar clips → final video. Never produce everything in one go.
 3. **The recording in `aufnahme/` is read-only.** No trimming, re-encoding, renaming or overwriting. Only
-   `aufnahme/moments.md` and an optional `aufnahme/overlay.png` are written there.
+   `aufnahme/moments.md`, `aufnahme/grundtext.md` and an optional `aufnahme/overlay.png` are written there.
 4. **No API keys.** Voice and avatar run through the user's ElevenLabs and HeyGen connectors. The
    project has no `.env`; never ask the user for keys.
 5. **Texts for recipients** follow the text rules below. Check every sentence before showing it.
