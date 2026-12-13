@@ -201,6 +201,15 @@ the project's `CLAUDE.md` for the next recipients.
   lead file says otherwise. Written to be spoken, in `config.json → voice.language`.
 - The middle part explains the product or service, adapted to the recipient. It fits the moment on
   screen and the word budget of that moment.
+- **Every moment is personalised**, not only the intro and outro. Each moment links what is on
+  screen to this recipient with at least one concrete detail from the lead file: their name or
+  company, their place, a service or offer they have, a tool they already use, their customers.
+  Spread the details over the moments and vary them; do not repeat the same one in every section.
+- **Swap test before showing the script**: for each moment ask whether the sentence could go
+  unchanged to another recipient of the same industry. If yes, rewrite it with a detail from the
+  lead file. Example: not "you can match colour, size and shape to your brand", but
+  "on the Haarwerk salon website a small video could sit in the corner, with you welcoming new
+  clients yourself."
 - Nothing about the recipient that is not in the lead file. Numbers written the way they are spoken.
 
 ## Troubleshooting
