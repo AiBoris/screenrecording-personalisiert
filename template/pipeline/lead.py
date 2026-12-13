@@ -329,6 +329,55 @@ def label(sec):
 
 # ---------------------------------------------------------------- CLI
 
+
+# ---------------------------------------------------------------- grundtext
+
+GRUNDTEXT_KEYS = {"intro": "intro", "einstieg": "intro", "website": "web", "webseite": "web",
+                  "close": "close", "outro": "close", "schluss": "close"}
+
+
+def grundtext_file():
+    return ROOT / "aufnahme" / "grundtext.md"
+
+
+def load_grundtext():
+    """aufnahme/grundtext.md -> {section id: text}. Headings: '## intro', '## website',
+    '## 1' (moment number, optionally '## 1 Name'), '## close'. Lines starting with '>' and
+    the text before the first heading are notes and ignored. None if the file is missing."""
+    f = grundtext_file()
+    if not f.is_file():
+        return None
+    out, key, buf = {}, None, []
+
+    def flush():
+        if key is not None:
+            text = " ".join(l.strip() for l in buf if l.strip() and not l.lstrip().startswith(">"))
+            if text:
+                out[key] = text
+
+    for line in f.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            flush()
+            head = line[3:].strip().split()[0].lower().rstrip(":.") if line[3:].strip() else ""
+            key = GRUNDTEXT_KEYS.get(head) or ("m%d" % int(head) if head.isdigit() else None)
+            buf = []
+        elif key is not None:
+            buf.append(line)
+    flush()
+    return out
+
+
+def kept_share(base, text):
+    """Share of the base text's words that are still in the script text, in order."""
+    import difflib
+    a = re.findall(r"\w+", re.sub(r"\[[^\]]*\]", " ", base.lower()))
+    b = re.findall(r"\w+", text.lower())
+    if not a:
+        return 1.0
+    m = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    return sum(bl.size for bl in m.get_matching_blocks()) / float(len(a))
+
+
 def _main(argv):
     if len(argv) != 1:
         sys.exit("Usage: python pipeline/lead.py <lead>")
@@ -337,6 +386,10 @@ def _main(argv):
     wps = _wps()
     problems = 0
     total = 0.0
+    base = load_grundtext()
+    if base is None:
+        print("! no aufnahme/grundtext.md - write the base text first (see SKILL.md, grundtext)\n")
+        problems += 1
     for sec in sections:
         n = words(sec["text"])
         est = estimate_seconds(sec["text"])
@@ -356,6 +409,19 @@ def _main(argv):
                 problems += 1
                 notes.append("! longer than %.0fs - avatar clip too long, shorten the text"
                              % MAX_SECTION_SECONDS)
+        if "[" in sec["text"] or "]" in sec["text"]:
+            problems += 1
+            notes.append("! a [marker] from the base text is still in the text")
+        if base is not None:
+            if sec["id"] in base:
+                share = kept_share(base[sec["id"]], sec["text"])
+                line += "  | base %3d%%" % round(share * 100)
+                if share < 0.6:
+                    problems += 1
+                    notes.append("! only %d%% of the base text kept - personalise the marked "
+                                 "places, keep the rest" % round(share * 100))
+            else:
+                notes.append("(no base text for this section)")
         print(line)
         for note in notes:
             print("  " + note)

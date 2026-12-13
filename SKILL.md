@@ -71,7 +71,7 @@ rate) and say that the exact deduction shows in HeyGen under Usage & History.
 `voice.id`; they are filled in per project during `setup`. In this skill the voice comes from
 ElevenLabs also for the avatar intro and outro.
 
-Argument: `neu <projekt>`, `setup`, `aufnahme`, `recherche <lead> <url>`, `liste <datei|sheet>`,
+Argument: `neu <projekt>`, `setup`, `aufnahme`, `grundtext`, `recherche <lead> <url>`, `liste <datei|sheet>`,
 `uebersicht`, or a lead name. If several projects exist and the message does not say which one,
 choose by the recipient's industry (see "Which project") and ask only if that is unclear. With no argument, run the setup check of the project and
 say what the next step is.
@@ -111,6 +111,25 @@ say what the next step is.
    `m:ss.s`), then per moment what is on screen, the screen events with their times
    (`2:07.0 Klick auf Dienstag`), and what was left out and why.
 6. Show the table with one line per moment and wait for the approval. Then run the check again.
+
+## grundtext (free, once per recording)
+
+The base text every recipient's script is made from: intro, one paragraph per moment (and the
+optional website section), outro, in `aufnahme/grundtext.md` (format in the template file). Places
+that change per recipient are marked in square brackets, e.g. `[Fakt zum Unternehmen]`,
+`[Bezug zur Branche]`, `[Vorname]`. Everything else stays word for word for every recipient, so the
+quality of the text is decided once, here.
+
+Ask once which way the user wants and note it in the file (`> Weg: …`):
+
+1. **Selbst schreiben**: the user writes it. Check it against the text rules, fit it to the moment
+   lengths (`lead.py` budgets), suggest markers where a moment has none.
+2. **Aus Stichpunkten**: the user gives bullet points or a spoken draft; turn it into the base text
+   in the user's words and tone.
+3. **Von der KI**: write it from the recording (`moments.md`, contact sheets) and `config.json`.
+
+In every way: one story from intro to outro (text rules), at least one marker per moment, then show
+the whole base text and wait for the approval. A change later means a new approval.
 
 ## Which project (free)
 
@@ -166,7 +185,10 @@ the open steps would cost. Use it before every cost question with more than one 
 0. If there is no lead file but a website, run `recherche <lead> <url>` first.
 1. **Read** `leads/<lead>.*`, `aufnahme/moments.md`, `aufnahme/aufnahmeplan.md`, `config.json`. Say in one or
    two lines who it is and what the video is personalised on. Use only facts from the lead file.
-2. **Write the script** to `out/<lead>/script.json` and follow the text rules below:
+2. **Write the script from the base text** `aufnahme/grundtext.md` (missing: run `grundtext`
+   first) to `out/<lead>/script.json`. Copy each section, replace only the `[markers]` with details
+   from the lead file, adapt the form of address, and keep every other sentence. Leave out a moment
+   only if the base text allows it. Format and limits:
 
    ```json
    {"sections": [
@@ -253,9 +275,8 @@ or a link with a preview image.
 ## What the script says
 
 The structure is fixed: intro (avatar full screen) → the recording with the voice → outro (avatar
-full screen). What is said in each part is up to the user. If the project or the user's message gives
-no guidance, ask once what the intro, the middle part and the outro should achieve, and keep that in
-the project's `CLAUDE.md` for the next recipients.
+full screen). What is said is fixed once per recording in `aufnahme/grundtext.md` (see `grundtext`);
+per recipient only its markers change.
 
 - **Speaker** is `config.json → your_name`, the form of address is `config.json → anrede` unless the
   lead file says otherwise. Written to be spoken, in `config.json → voice.language`.
@@ -265,11 +286,12 @@ the project's `CLAUDE.md` for the next recipients.
   finds the website), every section takes that same situation one step further, the outro closes
   it. Each section starts where the last one ended. Read the whole script aloud once: if a section
   could be moved elsewhere, it is a list.
+- These rules apply when the base text is written and when its markers are filled.
 - **Every moment is personalised**, not only the intro and outro. Each moment links what is on
   screen to this recipient with at least one concrete detail from the lead file: their name or
   company, their place, a service or offer they have, a tool they already use, their customers.
   Spread the details over the moments and vary them; do not repeat the same one in every section.
-- **Swap test before showing the script**: for each moment ask whether the sentence could go
+- **Swap test before showing the script**: for each filled marker ask whether the sentence could go
   unchanged to another recipient of the same industry. If yes, rewrite it with a detail from the
   lead file. Example: not "you can match colour, size and shape to your brand", but
   "on the Haarwerk salon website a small video could sit in the corner, with you welcoming new

@@ -138,6 +138,17 @@ def main():
                     r.bad("moment %d ends at %s, after the end of the recording"
                           % (m["number"], lead.fmt_time(m["end"])))
 
+    r.group("Grundtext")
+    base = lead.load_grundtext()
+    if base is None:
+        r.bad("aufnahme/grundtext.md is missing - run 'grundtext' (once per recording)")
+    else:
+        missing = [k for k in ("intro", "close") if k not in base]
+        if missing:
+            r.bad("grundtext.md has no section %s" % " / ".join(missing))
+        else:
+            r.ok("grundtext.md: %s" % ", ".join(sorted(base)))
+
     r.group("Leads")
     leads = []
     if lead.LEADS.is_dir():

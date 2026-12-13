@@ -11,7 +11,7 @@ Jedes Video besteht aus drei Teilen:
 2. **Hauptteil:** Ein Produkt oder eine Dienstleistung wird erklärt, angepasst an den jeweiligen Empfänger.
 3. **Outro:** Der Sprecher ist wieder groß im Bild, mit einer individuell erstellten Nachricht.
 
-Was in den einzelnen Teilen gesagt wird, bestimmt jeder selbst.
+Was in den einzelnen Teilen gesagt wird, bestimmt jeder selbst. Dafür gibt es einmal pro Aufnahme einen Grundtext, den du selbst schreibst, aus Stichpunkten machen lässt oder ganz der KI überlässt. Für jeden Empfänger werden dann nur die markierten Stellen angepasst.
 
 ## Was einmal vorbereitet wird
 
@@ -56,6 +56,7 @@ Danach steht der Skill in Claude Code als `/screenrecording-personalisiert` bere
 | `/screenrecording-personalisiert neu <projekt>` | legt ein Projekt an (ein Projekt je Bildschirmaufnahme) |
 | `/screenrecording-personalisiert setup` | prüft, was noch fehlt: Name, Voice-ID, Avatar-ID, Aufnahme |
 | `/screenrecording-personalisiert aufnahme` | teilt die Aufnahme in Abschnitte ein |
+| `/screenrecording-personalisiert grundtext` | legt einmal pro Aufnahme den Grundtext fest: selbst geschrieben, aus Stichpunkten oder von der KI. Je Empfänger ändern sich nur die markierten Stellen |
 | `/screenrecording-personalisiert recherche <empfänger> <url>` | liest die Webseite des Empfängers, schreibt die Empfänger-Datei mit Quellen und macht einen Webseiten-Abschnitt fürs Video |
 | `/screenrecording-personalisiert <empfänger>` | erstellt das Video für einen Empfänger aus `leads/<empfänger>.md` |
 | `/screenrecording-personalisiert liste <datei>` | viele Empfänger aus einer Liste: alle Skripte in einer Übersicht, eine Kostenfrage für alle |
