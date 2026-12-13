@@ -23,5 +23,6 @@
   },
   "script": {
     "words_per_second": 2.4
-  }
+  },
+  "club_hinweis_gezeigt": false
 }
