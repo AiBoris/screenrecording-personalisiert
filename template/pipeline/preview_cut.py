@@ -225,7 +225,12 @@ def build_picture(sections, bounds, edit, rec, rec_len, w, h, fps, work):
             print("%-8s voice %6.2fs  placeholder %d frames" % (sec["id"], voice_len, n))
             continue
 
-        pieces = parse_pieces(sec["id"], edit.get(sec["id"]))
+        src = sec["moment"].get("source") or rec
+        src_len = sec["moment"]["length"] if sec["moment"].get("source") else rec_len
+        raw = edit.get(sec["id"])
+        if raw is None and sec["moment"].get("source"):
+            raw = [[0.0, sec["moment"]["length"]]]
+        pieces = parse_pieces(sec["id"], raw)
         counts = [int(round(d * fps)) for _, _, d in pieces]
         rest = n - sum(counts[:-1])
         if rest < 1:
@@ -234,14 +239,14 @@ def build_picture(sections, bounds, edit, rec, rec_len, w, h, fps, work):
         delta = rest - counts[-1]
         counts[-1] = rest
         for k, (kind, t, d) in enumerate(pieces):
-            if t + (0 if kind == "freeze" else d) > rec_len + 0.05:
-                _fail("edit.json %s piece %d reaches past the end of the recording (%.2fs)."
-                      % (sec["id"], k + 1, rec_len))
+            if t + (0 if kind == "freeze" else d) > src_len + 0.05:
+                _fail("edit.json %s piece %d reaches past the end of its source (%.2fs)."
+                      % (sec["id"], k + 1, src_len))
             target = work / ("pic-%s-%02d.mp4" % (sec["id"], k + 1))
             if kind == "range":
-                render_range(rec, t, d, counts[k], w, h, fps, target)
+                render_range(src, t, d, counts[k], w, h, fps, target)
             else:
-                render_freeze(rec, t, counts[k], w, h, fps, target,
+                render_freeze(src, t, counts[k], w, h, fps, target,
                               work / ("still-%s-%02d.png" % (sec["id"], k + 1)))
             files.append(target)
         pieces_len = sum(d for _, _, d in pieces)
@@ -275,7 +280,8 @@ def main(argv):
     gap = _as_float(edit.get("gap", 0.3), 0.3)
     edit_sections = edit.get("sections") if isinstance(edit.get("sections"), dict) else {}
     for sec in sections:
-        if sec["kind"] == "moment" and sec["id"] not in edit_sections:
+        if (sec["kind"] == "moment" and sec["id"] not in edit_sections
+                and not sec["moment"].get("source")):
             _fail("edit.json has no entry for %s. Add its pieces under 'sections'." % sec["id"])
 
     rec = lead.recording_path()

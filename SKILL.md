@@ -71,8 +71,9 @@ rate) and say that the exact deduction shows in HeyGen under Usage & History.
 `voice.id`; they are filled in per project during `setup`. In this skill the voice comes from
 ElevenLabs also for the avatar intro and outro.
 
-Argument: `neu <projekt>`, `setup`, `aufnahme`, or a lead name. If several projects exist and the
-message does not say which one, ask once. With no argument, run the setup check of the project and
+Argument: `neu <projekt>`, `setup`, `aufnahme`, `recherche <lead> <url>`, `liste <datei|sheet>`,
+`uebersicht`, or a lead name. If several projects exist and the message does not say which one,
+choose by the recipient's industry (see "Which project") and ask only if that is unclear. With no argument, run the setup check of the project and
 say what the next step is.
 
 ## neu <projekt> / setup (free)
@@ -111,8 +112,58 @@ say what the next step is.
    (`2:07.0 Klick auf Dienstag`), and what was left out and why.
 6. Show the table with one line per moment and wait for the approval. Then run the check again.
 
+## Which project (free)
+
+Every project is one screen recording, usually one per industry. `config.json → branchen` lists
+the industries it fits (`["Friseur", "Coiffeur", "Salon"]`). For a recipient, take the industry
+from the lead file (`Branche:`) or the website and run `PY pipeline/projekte.py "<Branche>"` in any
+project: it names the matching project(s). No match: say so and offer `neu <projekt>` for that
+industry (a new recording is the user's job), or the closest project if the user agrees.
+
+## recherche <lead> <url> (free)
+
+Writes the lead file from the recipient's website, so the script has real details.
+
+1. Read the website: start page, about/team, services/offers, prices, booking/contact, news.
+   Use the web-fetch tool or the browser; read only public pages.
+2. Write `leads/<lead>.md` in the format of `vorlagen/lead-beispiel.md`: person (if named on the
+   site), company, `Branche:`, `Webseite:`, then 4 to 8 facts, **each with its source page**.
+   Prefer facts that can be tied to the recording: services, offers, tools already in use
+   (booking, chat, shop), customers, place, team size. Mark guesses as guesses or leave them out.
+3. `PY pipeline/website.py <lead> <url>`: screenshot of the site and `out/<lead>/website/website.mp4`
+   (slow camera move, optionally with the product picture `website.overlay` from config.json placed
+   on it). Look at `out/<lead>/website/screenshot.png`; if a cookie banner or pop-up covers it,
+   ask for a manual screenshot and run `website.py <lead> --image <file>`.
+4. Show the lead file in a few lines and wait for the approval before writing the script.
+
+An overlay is made once per project, e.g. a still of the product cropped from the recording:
+`ffmpeg -ss <t> -i aufnahme/<datei> -frames:v 1 -vf crop=w:h:x:y aufnahme/overlay.png`, then
+`"website": {"overlay": "aufnahme/overlay.png"}` in config.json. Check that it holds no text that
+only fits one customer.
+
+## liste <datei|sheet> (free until the generation steps)
+
+Many recipients from one list (CSV, Google Sheet, pasted table).
+
+1. One row per recipient: at least name, company and website. Pick the project per row
+   ("Which project"); group the rows by project.
+2. Per row `recherche` and the script (steps 1–3 of `<lead>`), without asking per recipient.
+3. `PY pipeline/uebersicht.py --skripte` writes `out/_uebersicht-skripte.md` with every script and
+   prints the status and the open totals. Show it and get one approval for all scripts (changes
+   per recipient are fine).
+4. Voice and avatar clips: one cost question for the whole batch (characters from the overview,
+   exact ElevenLabs price with `estimate_only`; avatar seconds × HeyGen rate), then run them
+   recipient by recipient. A yes covers exactly the listed batch.
+5. Cuts, join, thumbnails per recipient (free), then `uebersicht.py` again.
+
+## uebersicht (free)
+
+`PY pipeline/uebersicht.py`: one line per recipient (script, voice, cut, avatar, final) and what
+the open steps would cost. Use it before every cost question with more than one recipient.
+
 ## <lead>
 
+0. If there is no lead file but a website, run `recherche <lead> <url>` first.
 1. **Read** `leads/<lead>.*`, `aufnahme/moments.md`, `aufnahme/aufnahmeplan.md`, `config.json`. Say in one or
    two lines who it is and what the video is personalised on. Use only facts from the lead file.
 2. **Write the script** to `out/<lead>/script.json` and follow the text rules below:
@@ -129,6 +180,12 @@ say what the next step is.
    It starts with `intro` and ends with `close`; numbers are rows of `aufnahme/moments.md`, each at most
    once. Intro and outro each under 65 s (HeyGen's limit per clip). Stay under
    each moment's word budget.
+
+   **The recipient's website as a section**: if `out/<lead>/website/website.mp4` exists, add
+   `{"moment": "website", "text": "..."}` where it fits best, usually right after the intro ("so
+   it could look on your own page"). It is cut to its voice like a moment and needs no entry in
+   `edit.json`. It is the strongest visual personalisation, so use it whenever the screenshot is
+   clean.
 3. **Show it**: `PY pipeline/lead.py <lead>`. Fix what is flagged, show the full text, wait for the
    approval. If the text changes afterwards, show it again.
 4. **Optional free structure test**: `PY pipeline/composite.py <lead> --stub` →
@@ -182,6 +239,9 @@ say what the next step is.
 8. **Join (free)**: `PY pipeline/final_join.py <lead>` → `out/<lead>/final.mp4`. Check it (length,
    first and last frame, sound runs through), send it with SendUserFile and give its length.
    The first frame is the avatar intro, so the preview image is never a blank frame.
+9. **Preview image and GIF (free)**: `PY pipeline/thumbnail.py <lead> --text "Für <Vorname>"`
+   → `out/<lead>/thumbnail.jpg` (1280×720, play button) and `out/<lead>/preview.gif` (first seconds,
+   under 2 MB, for e-mails; it has to be hosted and linked to the video). Send both with the video.
 
 Every step caches: after a text change only that section shows as `veraltet` in `voice.py`, and an
 avatar clip shows as `veraltet` in `avatar_clip.py` only when its voice slice changed. Both still need a new yes. A change in a moment's

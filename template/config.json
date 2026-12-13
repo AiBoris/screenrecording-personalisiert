@@ -11,6 +11,7 @@
     "model": "eleven_v4",
     "language": "de"
   },
+  "branchen": [],
   "aufnahme": {
     "recording": "",
     "moments": "aufnahme/moments.md"

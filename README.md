@@ -56,9 +56,14 @@ Danach steht der Skill in Claude Code als `/screenrecording-personalisiert` bere
 | `/screenrecording-personalisiert neu <projekt>` | legt ein Projekt an (ein Projekt je Bildschirmaufnahme) |
 | `/screenrecording-personalisiert setup` | prüft, was noch fehlt: Name, Voice-ID, Avatar-ID, Aufnahme |
 | `/screenrecording-personalisiert aufnahme` | teilt die Aufnahme in Abschnitte ein |
+| `/screenrecording-personalisiert recherche <empfänger> <url>` | liest die Webseite des Empfängers, schreibt die Empfänger-Datei mit Quellen und macht einen Webseiten-Abschnitt fürs Video |
 | `/screenrecording-personalisiert <empfänger>` | erstellt das Video für einen Empfänger aus `leads/<empfänger>.md` |
+| `/screenrecording-personalisiert liste <datei>` | viele Empfänger aus einer Liste: alle Skripte in einer Übersicht, eine Kostenfrage für alle |
+| `/screenrecording-personalisiert uebersicht` | Stand aller Empfänger und was die offenen Schritte kosten |
 
-Das fertige Video liegt in `out/<empfänger>/final.mp4`. Das Verschicken gehört nicht zum Skill.
+Das fertige Video liegt in `out/<empfänger>/final.mp4`, dazu ein Vorschaubild (`thumbnail.jpg`) und ein GIF für E-Mails (`preview.gif`).
+
+Gibt es mehrere Projekte, etwa eine Aufnahme pro Branche, wählt der Skill das passende über `branchen` in der `config.json`. Das Verschicken gehört nicht zum Skill.
 
 ## Aufbau
 

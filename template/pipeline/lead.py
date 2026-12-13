@@ -238,6 +238,24 @@ def _moment_number(value):
     return None
 
 
+def website_moment(name):
+    """The recipient's own website as a moment: out/<lead>/website/website.mp4,
+    made by website.py. Behaves like a moment of the recording, with its own source."""
+    clip = OUT / name / "website" / "website.mp4"
+    if not clip.is_file():
+        _fail("script.json uses 'website' but %s is missing. Run "
+              "pipeline/website.py %s <url> first." % (clip, name))
+    import subprocess
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "csv=p=0", str(clip)], capture_output=True, text=True)
+    try:
+        length = float(out.stdout.strip())
+    except ValueError:
+        _fail("Cannot read the length of %s." % clip)
+    return {"number": None, "name": "Webseite des Empfängers", "start": 0.0,
+            "end": length, "length": round(length, 3), "source": str(clip)}
+
+
 def load_script(name):
     script_file = paths(name)["script"]
     if not script_file.is_file():
@@ -259,11 +277,14 @@ def load_script(name):
         ref = item.get("moment")
         if ref in ("intro", "close"):
             sec = {"id": ref, "kind": ref, "moment": None, "text": text}
+        elif ref == "website":
+            sec = {"id": "web", "kind": "moment", "moment": website_moment(name),
+                   "text": text}
         else:
             num = _moment_number(ref)
             if num is None:
                 _fail("script.json section %d: unknown moment %r (use 'intro', "
-                      "'close' or a moment number)." % (idx, ref))
+                      "'close', 'website' or a moment number)." % (idx, ref))
             if moments is None:
                 moments = load_moments()
             if num not in moments:

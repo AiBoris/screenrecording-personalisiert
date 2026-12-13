@@ -151,7 +151,7 @@ def build_moment_part(sec, p, rec, w, h, fps, target):
         fps, fit_filter(w, h), hold + 1.0)
     af = "[1:a]aresample=%d,apad[a]" % AUDIO_RATE
     run(["ffmpeg", "-y", "-v", "error",
-         "-ss", "%.3f" % m["start"], "-t", "%.3f" % m["length"], "-i", rec,
+         "-ss", "%.3f" % m["start"], "-t", "%.3f" % m["length"], "-i", m.get("source") or rec,
          "-i", audio, "-filter_complex", vf + ";" + af, "-map", "[v]", "-map", "[a]",
          "-t", "%.3f" % length] + video_codec_args(fps) + audio_codec_args() + [target],
         "Building part %s" % sec["id"])
@@ -176,7 +176,8 @@ def main(argv):
     rec_len = probe_duration(rec)
 
     for sec in sections:
-        if sec["kind"] == "moment" and sec["moment"]["end"] > rec_len + 0.05:
+        if (sec["kind"] == "moment" and not sec["moment"].get("source")
+                and sec["moment"]["end"] > rec_len + 0.05):
             _fail("Moment %s ends at %.2fs but the recording is only %.2fs long. "
                   "Fix aufnahme/moments.md." % (lead.label(sec), sec["moment"]["end"], rec_len))
 

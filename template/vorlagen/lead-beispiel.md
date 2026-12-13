@@ -4,7 +4,9 @@
 Max Muster, Leiter Vertrieb. Anrede: Sie.
 
 ## Unternehmen
-Beispiel GmbH. Maschinenbau, 120 Mitarbeitende, Stuttgart. beispiel-gmbh.example
+Beispiel GmbH, 120 Mitarbeitende, Stuttgart.
+Branche: Maschinenbau
+Webseite: https://beispiel-gmbh.example
 
 ## Was wir über das Unternehmen wissen (mit Quelle)
 - Angebote gehen als PDF per E-Mail an Interessenten (Seite „Anfrage").
