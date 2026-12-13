@@ -1,0 +1,26 @@
+{
+  "your_name": "",
+  "anrede": "Sie",
+  "avatar": {
+    "id": "",
+    "name": "",
+    "engine": "heygen-avatar-6"
+  },
+  "voice": {
+    "id": "",
+    "model": "eleven_v4",
+    "language": "de"
+  },
+  "demo": {
+    "recording": "",
+    "moments": "demo/moments.md"
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "script": {
+    "words_per_second": 2.4
+  }
+}
