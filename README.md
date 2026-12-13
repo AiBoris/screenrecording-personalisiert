@@ -62,7 +62,7 @@ Danach steht der Skill in Claude Code als `/screenrecording-personalisiert` bere
 | `/screenrecording-personalisiert liste <datei>` | viele Empfänger aus einer Liste: alle Skripte in einer Übersicht, eine Kostenfrage für alle |
 | `/screenrecording-personalisiert uebersicht` | Stand aller Empfänger und was die offenen Schritte kosten |
 
-Das fertige Video liegt in `out/<empfänger>/final.mp4`, dazu ein Vorschaubild (`thumbnail.jpg`) und ein GIF für E-Mails (`preview.gif`).
+Das fertige Video liegt in `out/<empfänger>/final.mp4`, dazu ein Vorschaubild (`thumbnail.jpg`) und ein GIF für E-Mails (`preview.gif`). Auf Wunsch kommen Untertitel dazu, als Datei (`untertitel.vtt`) oder fest ins Bild geschrieben.
 
 Gibt es mehrere Projekte, etwa eine Aufnahme pro Branche, wählt der Skill das passende über `branchen` in der `config.json`. Das Verschicken gehört nicht zum Skill.
 

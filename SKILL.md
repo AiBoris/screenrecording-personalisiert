@@ -264,6 +264,10 @@ the open steps would cost. Use it before every cost question with more than one 
 9. **Preview image and GIF (free)**: `PY pipeline/thumbnail.py <lead> --text "Für <Vorname>"`
    → `out/<lead>/thumbnail.jpg` (1280×720, play button) and `out/<lead>/preview.gif` (first seconds,
    under 2 MB, for e-mails; it has to be hosted and linked to the video). Send both with the video.
+10. **Subtitles (optional, free)**: only if the user wants them. `PY pipeline/untertitel.py <lead>`
+   → `out/<lead>/untertitel.vtt`, to upload next to the video (YouTube, Vimeo, video pages);
+   `final.mp4` stays as it is. With `--burn` also `out/<lead>/final-untertitel.mp4` with the text
+   written into the picture. The words come from `script.json`, the times from the voice.
 
 Every step caches: after a text change only that section shows as `veraltet` in `voice.py`, and an
 avatar clip shows as `veraltet` in `avatar_clip.py` only when its voice slice changed. Both still need a new yes. A change in a moment's
