@@ -12,7 +12,7 @@ like any moment (edit.json needs no entry for it).
 
 Optional in config.json:
   "website": {"seconds": 20,                      length of the clip (the cut trims it)
-              "overlay": "aufnahme/overlay.png",  your product as a picture, e.g. a widget
+              "overlay": "aufnahme/overlay.png",  your product as a picture
               "overlay_position": "bottom-right", bottom-right | bottom-left | center
               "overlay_height": 0.55,             share of the frame height
               "overlay_at": 1.5}                  second at which the overlay fades in
