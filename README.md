@@ -73,3 +73,11 @@ Gibt es mehrere Projekte, etwa eine Aufnahme pro Branche, wählt der Skill das p
   und Zusammenbau)
 
 Die Skripte laufen lokal und rufen selbst keinen kostenpflichtigen Dienst auf.
+
+## Brauchst du Unterstützung?
+
+Im Videoselling Club gibt es:
+
+- 1:1-Support bei der Einrichtung
+- weitere Skills und Tipps
+- einen Done-for-You-Service
