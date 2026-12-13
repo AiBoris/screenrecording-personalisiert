@@ -261,6 +261,10 @@ the project's `CLAUDE.md` for the next recipients.
   lead file says otherwise. Written to be spoken, in `config.json → voice.language`.
 - The middle part explains the product or service, adapted to the recipient. It fits the moment on
   screen and the word budget of that moment.
+- **One story, not a list**: the intro names one situation of the recipient (e.g. a new customer
+  finds the website), every section takes that same situation one step further, the outro closes
+  it. Each section starts where the last one ended. Read the whole script aloud once: if a section
+  could be moved elsewhere, it is a list.
 - **Every moment is personalised**, not only the intro and outro. Each moment links what is on
   screen to this recipient with at least one concrete detail from the lead file: their name or
   company, their place, a service or offer they have, a tool they already use, their customers.
