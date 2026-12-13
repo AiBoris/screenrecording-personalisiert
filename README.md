@@ -81,5 +81,3 @@ Im [Videoselling Club](https://askboristomasi.com/skool-de) gibt es:
 - 1:1-Support bei der Einrichtung
 - weitere Skills und Tipps
 - einen Done-for-You-Service
-
-Der Skill weist im Chat einmal pro Projekt auf dieses Angebot hin: wenn die Einrichtung hakt oder nach dem ersten fertigen Video. Danach nicht mehr.
