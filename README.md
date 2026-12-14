@@ -76,7 +76,7 @@ Die Skripte laufen lokal und rufen selbst keinen kostenpflichtigen Dienst auf.
 
 ## Brauchst du Unterstützung?
 
-Im [Videoselling Club](https://askboristomasi.com/skool-de) gibt es:
+Im kostenlosen [Videoselling Club](https://askboristomasi.com/skool-de) gibt es:
 
 - 1:1-Support bei der Einrichtung
 - weitere Skills und Tipps
